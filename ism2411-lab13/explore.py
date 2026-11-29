@@ -34,3 +34,14 @@ print(top_five)
 big_south = df[(df["region"] == "South") & (df["revenue"] > 1000)]
 print("\nSouth order count over $1,000:", len(big_south))
 print(big_south.head())
+
+# Exercise 5: Calculate revenue per unit for each order
+df["per_unit"] = df["revenue"] / df["quantity"]
+print("\nFirst five orders with per-unit revenue:")
+print(df.head())
+print("Mean per-unit price:", df["per_unit"].mean())
+
+# Exercise 6: List the regions and their order counts
+print("\nUnique regions:", df["region"].unique())
+print("Order counts by region:")
+print(df["region"].value_counts())
