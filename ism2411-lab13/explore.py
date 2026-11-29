@@ -24,3 +24,13 @@ print(df.dtypes)
 south = df[df["region"] == "South"]
 print("\nSouth order count:", len(south))
 print(south.head())
+
+# Exercise 3: Sort by revenue while retaining the original row indices
+top_five = df.sort_values("revenue", ascending=False).head(5)
+print("\nTop five orders by revenue:")
+print(top_five)
+
+# Exercise 4: Filter for South orders with revenue over $1,000
+big_south = df[(df["region"] == "South") & (df["revenue"] > 1000)]
+print("\nSouth order count over $1,000:", len(big_south))
+print(big_south.head())
