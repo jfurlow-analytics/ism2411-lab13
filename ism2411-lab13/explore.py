@@ -45,3 +45,12 @@ print("Mean per-unit price:", df["per_unit"].mean())
 print("\nUnique regions:", df["region"].unique())
 print("Order counts by region:")
 print(df["region"].value_counts())
+
+# Exercise 7: Select only the three columns needed for this view
+sales_view = df[["region", "product", "revenue"]]
+print("\nSelected columns shape:", sales_view.shape)
+
+# Exercise 8: Export the full DataFrame and verify the saved header
+df.to_csv("data/explored.csv", index=False)
+with open("data/explored.csv", encoding="utf-8") as exported_file:
+    print("\nSaved header:", exported_file.readline().strip())
